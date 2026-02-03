@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sabores del Ecuador</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #f8f9fa, #e9ecef);
+  }
+  /* PORTADA */
+  #portada {
+    height: 100vh;
+    background:
+      linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+      url("https://upload.wikimedia.org/wikipedia/commons/e/e8/Flag_of_Ecuador.svg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+  }
+  #portada div {
+    background: rgba(0, 0, 0, 0.65);
+    padding: 35px;
+    border-radius: 20px;
+  }
+  button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #ffcc00;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+  }
+  /* CONTENIDO */
+  header {
+    background: linear-gradient(90deg, #ffcc00, #ff9900);
+    padding: 20px;
+    text-align: center;
+  }
+  h2 {
+    margin-left: 20px;
+  }
+  .region {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+  }
+  .card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s;
+  }
+  .card:hover {
+    transform: scale(1.07);
+  }
+  .card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+  }
+  .card p {
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+  }
+  /* DETALLE ABAJO */
+  .detalle-abajo {
+    background: #fff8e1;
+    padding: 15px;
+    border: 2px solid #ffcc00;
+    border-radius: 15px;
+    margin-top: 10px;
+    animation: fade 0.5s;
+  }
+  .detalle-abajo img {
+    width: 100%;
+    max-width: 400px;
+    display: block;
+    margin: 10px auto;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  }
+  .detalle-abajo p {
+    margin: 5px 0;
+  }
+  @keyframes fade {
+    from {opacity:0;}
+    to {opacity:1;}
+  }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<div id="portada">
+  <div>
+    <h1>🇪🇨 Sabores del Ecuador</h1>
+    <p>
+      Un recorrido por la gastronomía ecuatoriana.<br />
+      Cada región tiene identidad propia.<br />
+      Tradición, sabor e historia.
+    </p>
+    <button onclick="entrar()">🍽️ Entrar</button>
+  </div>
+</div>
+
+<!-- CONTENIDO -->
+<div id="contenido" style="display: none;">
+  <header>
+    <h1>Comidas Típicas del Ecuador</h1>
+    <button onclick="volverInicio()">🏠 Inicio</button>
+  </header>
+
+  <!-- COSTA -->
+  <h2>🌊 Costa</h2>
+  <div class="region">
+    <div class="card" onclick="mostrarDetalle(this,'Encebollado','https://as2.ftcdn.net/v2/jpg/02/57/11/23/1000_F_257112319_Cnw04PIUGX7d26MhM3jsRXEjTWPKXXlZ.jpg','Se cocina pescado fresco con yuca y especias. Se hace un refrito con cebolla, tomate y ajo, se mezcla con el pescado y se cocina lentamente. Se sirve caliente con limón y cebolla encurtida. Plato nutritivo y reconfortante.','Pescado fresco, yuca, cebolla, tomate, ajo, cilantro, limón, comino, sal','Consumido por pescadores costeños, representa la identidad de la Costa ecuatoriana. Su origen es ancestral y se ha transmitido por generaciones.')">
+      <img src="https://as2.ftcdn.net/v2/jpg/02/57/11/23/1000_F_257112319_Cnw04PIUGX7d26MhM3jsRXEjTWPKXXlZ.jpg" alt="Encebollado"/>
+      <p>Encebollado</p>
+    </div>
+
+    <div class="card" onclick="mostrarDetalle(this,'Ceviche de camarón','https://i.ytimg.com/vi/t5oI-4zVMrk/maxresdefault.jpg','Mariscos frescos marinados en jugo de limón con cebolla, tomate y cilantro. Se deja reposar para potenciar el sabor. No se cocina al fuego. Se sirve frío con chifles o tostado de maíz. Refrescante y muy popular.','Camarón, limón, cebolla, tomate, cilantro, sal','Plato popular de la Costa, refleja la influencia del mar y la cultura local. Originado por comunidades pesqueras, se ha adaptado con distintas técnicas y condimentos en cada localidad.')">
+      <img src="https://i.ytimg.com/vi/t5oI-4zVMrk/maxresdefault.jpg" alt="Ceviche de camarón"/>
+      <p>Ceviche de camarón</p>
+    </div>
+
+    <div class="card" onclick="mostrarDetalle(this,'Encocado de pescado','https://comidaecuatoriana.online/wp-content/uploads/2022/07/receta-de-encocado-de-pescado.jpg','Pescado cocinado con leche de coco, cebolla, tomate y especias. Se sirve acompañado de arroz.','Pescado, leche de coco, cebolla, tomate, pimiento, aceite, sal','Plato típico de la Costa que mezcla tradición africana y mestiza. Popular en festividades y celebraciones familiares.')">
+      <img src="https://comidaecuatoriana.online/wp-content/uploads/2022/07/receta-de-encocado-de-pescado.jpg" alt="Encocado de pescado"/>
+      <p>Encocado de pescado</p>
+    </div>
+
+    <div class="card" onclick="mostrarDetalle(this,'Viche','https://img.goraymi.com/2018/06/28/4b758db3529cb6dbf17db5293f4391f9_xl.jpg','Sopa espesa de mariscos, pescado, plátano verde, yuca y maíz, condimentada con hierbas locales.','Mariscos, pescado, plátano verde, yuca, maíz, hierbas locales, sal','Plato ancestral costeño, nutritivo y lleno de sabor. Se sirve tradicionalmente en comunidades pesqueras.')">
+      <img src="https://img.goraymi.com/2018/06/28/4b758db3529cb6dbf17db5293f4391f9_xl.jpg" alt="Viche"/>
+      <p>Viche</p>
+    </div>
+  </div>
+
+  <!-- SIERRA -->
+  <h2>⛰️ Sierra</h2>
+  <div class="region">
+    <div class="card" onclick="mostrarDetalle(this,'Locro de papa','https://comidaecuatoriana.online/wp-content/uploads/2022/07/locro-de-papa.jpg','Se cocinan papas hasta deshacerse, se hace un refrito con achiote, cebolla y ajo, se agrega leche y queso, se mezcla hasta espesar. Se sirve caliente acompañado de aguacate o maíz tostado.','Papa, queso, leche, cebolla, achiote, sal, comino','Plato ancestral andino, preparado por comunidades indígenas y transmitido de generación en generación. Su historia está ligada a festividades y alimentación diaria en la Sierra ecuatoriana.')">
+      <img src="https://comidaecuatoriana.online/wp-content/uploads/2022/07/locro-de-papa.jpg" alt="Locro de papa"/>
+      <p>Locro de papa</p>
+    </div>
+
+    <div class="card" onclick="mostrarDetalle(this,'Hornado','https://tse1.mm.bing.net/th/id/OIP.RSkhAEuLiRIPS3pmcFwE9QHaE7?rs=1&pid=ImgDetMain&o=7&rm=3','Cerdo adobado con especias se hornea durante varias horas hasta dorarse. Se sirve acompañado de mote, llapingachos y ensalada.','Cerdo, ajo, comino, sal, mote, papas','Tradición de fiestas andinas, con raíces coloniales. El hornado refleja la historia de la Sierra y es muy consumido en celebraciones y mercados locales.')">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.RSkhAEuLiRIPS3pmcFwE9QHaE7?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Hornado"/>
+      <p>Hornado</p>
+    </div>
+
+    <div class="card" onclick="mostrarDetalle(this,'Fritada','https://okdiario.com/img/2023/03/27/fritada-de-chancho-plato-de-carne-ecuatoriano-1.jpg','Cerdo troceado frito en su propia grasa hasta dorarse, se sirve acompañado de maíz, papas y ensalada.','Cerdo, maíz, papas, sal, especias','Plato tradicional de la Sierra, consumido en celebraciones y ferias locales.')">
+      <img src="https://okdiario.com/img/2023/03/27/fritada-de-chancho-plato-de-carne-ecuatoriano-1.jpg" alt="Fritada"/>
+      <p>Fritada</p>
+    </div>
+
+    <div class="card" onclick="mostrarDetalle(this,'Llapingachos','https://www.comedera.com/wp-content/uploads/sites/9/2022/09/Llapingachos-shutterstock_2127567404.jpg','Tortillas de papa rellenas de queso y fritas hasta dorar, se sirven con chorizo, huevo y ensalada.','Papa, queso, aceite, sal, chorizo, huevo, ensalada','Plato típico de la Sierra, consumido en desayunos y celebraciones. Su origen es mestizo, con influencia indígena.')">
+      <img src="https://www.comedera.com/wp-content/uploads/sites/9/2022/09/Llapingachos-shutterstock_2127567404.jpg" alt="Llapingachos"/>
+      <p>Llapingachos</p>
+    </div>
+  </div>
+
+  <!-- AMAZONÍA -->
+  <h2>🌳 Amazonía</h2>
+  <div class="region">
+    <div class="card" onclick="mostrarDetalle(this,'Maito de pescado','https://1.bp.blogspot.com/-NAyVORLH6R8/YPUye02r7uI/AAAAAAAAT6Y/44ypC_TNvmkgUMCMuuj_Bfuw2FYPIPlAACLcBGAsYHQ/w1200-h630-p-k-no-nu/maito.jpg','Pescado sazonado con especias locales se envuelve en hojas de bijao y se cocina a la parrilla o fuego directo. Conserva sabor natural y es muy saludable.','Pescado, hojas de bijao, sal, especias locales','Plato indígena amazónico consumido desde tiempos ancestrales. Refleja la cocina natural y sostenible de la región, transmitida por generaciones.')">
+      <img src="https://1.bp.blogspot.com/-NAyVORLH6R8/YPUye02r7uI/AAAAAAAAT6Y/44ypC_TNvmkgUMCMuuj_Bfuw2FYPIPlAACLcBGAsYHQ/w1200-h630-p-k-no-nu/maito.jpg" alt="Maito de pescado"/>
+      <p>Maito de pescado</p>
+    </div>
+
+    <div class="card" onclick="mostrarDetalle(this,'Chontacuro','https://img.goraymi.com/2018/01/29/12e0c8a0415ebade8ed138fdb2f9dfd9_xl.jpg','Gusanos de palma asados o hervidos, consumidos como fuente de proteína. Se sirven acompañados de plátano o yuca.','Chontacuro, sal, plátano, yuca','Alimento ancestral de la Amazonía, consumido por comunidades indígenas como fuente de proteína y tradición cultural.')">
+      <img src="https://img.goraymi.com/2018/01/29/12e0c8a0415ebade8ed138fdb2f9dfd9_xl.jpg" alt="Chontacuro"/>
+      <p>Chontacuro</p>
+    </div>
+
+    <div class="card" onclick="mostrarDetalle(this,'Caldo de bagre amazónico','https://i.ytimg.com/vi/BHnqZR5UcKs/maxresdefault.jpg','Sopa de bagre con verduras y hierbas amazónicas. Se sirve caliente y nutritiva.','Bagre, verduras, hierbas amazónicas, sal','Plato tradicional amazónico, consumido en comunidades ribereñas, con raíces ancestrales y medicinales.')">
+      <img src="https://i.ytimg.com/vi/BHnqZR5UcKs/maxresdefault.jpg" alt="Caldo de bagre"/>
+      <p>Caldo de bagre amazónico</p>
+    </div>
+
+    <div class="card" onclick="mostrarDetalle(this,'Corvina a la plancha','https://tse1.mm.bing.net/th/id/OIP.mgeaFJMz6GDc-o26cgdLrwHaE8?rs=1&pid=ImgDetMain&o=7&rm=3','Corvina fresca cocinada a la plancha con especias, acompañada de arroz y ensalada.','Corvina, aceite, sal, especias, arroz, ensalada','Plato típico de la Amazonía costera, popular en festividades y almuerzos familiares.')">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.mgeaFJMz6GDc-o26cgdLrwHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Corvina"/>
+      <p>Corvina a la plancha</p>
+    </div>
+  </div>
+
+  <!-- GALÁPAGOS -->
+  <h2>🏝️ Galápagos</h2>
+  <div class="region">
+    <div class="card" onclick="mostrarDetalle(this,'Langosta de Galápagos','https://th.bing.com/th/id/R.f4d2eedb62e2dd59b7f744fbe4086ce9?rik=NAfdSGzi5uyAIw&riu=http%3a%2f%2fwww.guiaderecetas.com%2fstatic%2fimages%2freceta%2flangosta-al-ajillo.jpg','Langosta fresca cocinada al ajillo o a la plancha, servida con arroz o patacones.','Langosta, ajo, aceite, sal, arroz, patacones','Plato emblemático de Galápagos, reflejo de su mar y gastronomía insular.')">
+      <img src="https://th.bing.com/th/id/R.f4d2eedb62e2dd59b7f744fbe4086ce9?rik=NAfdSGzi5uyAIw&riu=http%3a%2f%2fwww.guiaderecetas.com%2fstatic%2fimages%2freceta%2flangosta-al-ajillo.jpg" alt="Langosta de Galápagos"/>
+      <p>Langosta de Galápagos</p>
+    </div>
+
+    <div class="card" onclick="mostrarDetalle(this,'Ceviche de camarón insular','https://i.ytimg.com/vi/t5oI-4zVMrk/maxresdefault.jpg','Camarones frescos marinados con limón, cebolla y cilantro, servidos fríos con chifles.','Camarón, limón, cebolla, cilantro, sal','Versión insular del ceviche, típica de Galápagos, reflejando la influencia marítima de las islas.')">
+      <img src="https://i.ytimg.com/vi/t5oI-4zVMrk/maxresdefault.jpg" alt="Ceviche de camarón insular"/>
+      <p>Ceviche de camarón insular</p>
+    </div>
+
+    <div class="card" onclick="mostrarDetalle(this,'Arroz marinero','https://assets.elgourmet.com/wp-content/uploads/2023/03/arroz_OWFYMmwPNsbCAKzrxyoadnfQXih5G0.png','Arroz preparado con mariscos frescos, pimientos y especias.','Arroz, mariscos, pimientos, aceite, sal, especias','Plato popular en Galápagos, nutritivo y lleno de sabor marino.')">
+      <img src="https://assets.elgourmet.com/wp-content/uploads/2023/03/arroz_OWFYMmwPNsbCAKzrxyoadnfQXih5G0.png" alt="Arroz marinero"/>
+      <p>Arroz marinero</p>
+    </div>
+  </div>
+</div>
+
+<script>
+function entrar() {
+  document.getElementById('portada').style.display='none';
+  document.getElementById('contenido').style.display='block';
+}
+function volverInicio() {
+  document.getElementById('contenido').style.display='none';
+  document.getElementById('portada').style.display='flex';
+}
+
+// Mostrar detalle debajo de la card
+function mostrarDetalle(card, nombre, img, descripcion, ingredientes, historia) {
+    const prevDetalle = card.nextElementSibling;
+    if(prevDetalle && prevDetalle.classList.contains('detalle-abajo')) {
+        prevDetalle.remove();
+        return; // toggle: si ya está abierto, cerrar
+    }
+    const detalle = document.createElement('div');
+    detalle.classList.add('detalle-abajo');
+    detalle.innerHTML = `
+        <h3>${nombre}</h3>
+        <img src="${img}" alt="${nombre}">
+        <p><strong>Preparación:</strong> ${descripcion}</p>
+        <p><strong>Ingredientes:</strong> ${ingredientes}</p>
+        <p><strong>Historia:</strong> ${historia}</p>
+    `;
+    card.parentNode.insertBefore(detalle, card.nextSibling);
+}
+</script>
+
+</body>
+</html>
+
